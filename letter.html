@@ -40,13 +40,11 @@ h1 {
 
 .layer {
     height: 55px;
-    border-radius: 12px 12px 8px 8px;
+    border-radius: 12px;
     position: relative;
 }
 
-.bottom {
-    background: #ff65a3;
-}
+.bottom { background: #ff65a3; }
 
 .middle {
     background: #ffb6d5;
@@ -63,9 +61,7 @@ h1 {
 .candle {
     width: 12px;
     height: 55px;
-    background: repeating-linear-gradient(
-        45deg, white, white 5px, pink 5px, pink 10px
-    );
+    background: repeating-linear-gradient(45deg, white, white 5px, pink 5px, pink 10px);
     position: absolute;
     top: -55px;
     border-radius: 4px;
@@ -82,7 +78,7 @@ h1 {
     width: 10px;
     height: 17px;
     background: #ffb000;
-    border-radius: 50% 50% 50% 50%;
+    border-radius: 50%;
     box-shadow: 0 0 15px orange;
     animation: flicker 0.5s infinite alternate;
 }
@@ -92,10 +88,28 @@ h1 {
     to { transform: scale(1.2); opacity: 1; }
 }
 
+.flame.off { display: none; }
+
 .message {
     font-size: 23px;
     color: #ffe0ef;
     margin-top: 60px;
+}
+
+#wish {
+    color: #ffe0ef;
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+button {
+    background: #ff3d91;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 17px;
+    margin-top: 25px;
 }
 </style>
 </head>
@@ -105,7 +119,6 @@ h1 {
 <h1>Happy Birthday! ❤️</h1>
 
 <div class="cake">
-
     <div class="candle c1"><div class="flame"></div></div>
     <div class="candle c2"><div class="flame"></div></div>
     <div class="candle c3"><div class="flame"></div></div>
@@ -113,16 +126,26 @@ h1 {
     <div class="layer top"></div>
     <div class="layer middle"></div>
     <div class="layer bottom"></div>
-
     <div class="plate"></div>
-
 </div>
 
-<div class="message">
-    🎂 Make a Wish! 🌹
-</div>
-
+<div class="message">🎂 Make a Wish! 🌹</div>
 <p>May your day be full of happiness! 💖</p>
+
+<button onclick="blowCandles()">Blow the Candles 🕯️</button>
+
+<h2 id="wish"></h2>
+
+<script>
+function blowCandles() {
+    document.querySelectorAll(".flame").forEach(function(flame) {
+        flame.classList.add("off");
+    });
+
+    document.getElementById("wish").innerHTML =
+        "🎉 Your wish is on its way! Happy Birthday! ❤️";
+}
+</script>
 
 </body>
 </html>
