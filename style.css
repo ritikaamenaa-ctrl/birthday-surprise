@@ -141,3 +141,58 @@ balloons span {
         transform: translateY(-110vh);
     }
 }
+
+/* Floating Roses Animation */
+
+.roses {
+    position: fixed;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 11;
+}
+
+.roses span {
+    display: block;
+    font-size: 30px;
+    animation: roseFly 8s linear infinite;
+}
+
+.roses span:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.roses span:nth-child(3) {
+    animation-delay: 2s;
+}
+
+.roses span:nth-child(4) {
+    animation-delay: 3s;
+}
+
+.roses span:nth-child(5) {
+    animation-delay: 4s;
+}
+
+.roses span:nth-child(6) {
+    animation-delay: 5s;
+}
+
+@keyframes roseFly {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
