@@ -1,1 +1,86 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise 🎁</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #190b25, #831b60, #e75491);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 70px;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #ffd1e5;
+}
+
+.gift {
+    font-size: 110px;
+    margin: 50px auto 20px;
+    cursor: pointer;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-15px); }
+}
+
+#message {
+    display: none;
+    color: #ffe0ef;
+    font-size: 21px;
+    padding: 20px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+button {
+    background: #ff3d91;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-size: 17px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>A Special Surprise For You ❤️</h1>
+
+<p>There is something special waiting for you!</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p>Tap the gift box to open it! ✨</p>
+
+<div id="message">
+    <h2>Surprise! 🎉❤️</h2>
+    <p>Wishing you endless happiness, beautiful memories and lots of smiles!</p>
+    <h2>Happy Birthday! 🌹</h2>
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("message").style.display = "block";
+    document.querySelector(".gift").innerHTML = "🎉";
+}
+</script>
+
+</body>
+</html>
+
