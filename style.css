@@ -70,11 +70,11 @@ button {
     pointer-events: none;
     z-index: 10;
 }
-
-.balloons span {
+balloons span {
     font-size: 35px;
     animation: fly 6s linear infinite;
 }
+.
 
 .balloons span:nth-child(2) {
     animation-delay: 1s;
