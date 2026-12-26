@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Spin Wheel 🎡</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#190b25,#831b60,#e75491);
+    color: white;
+    font-family: Arial,sans-serif;
+    text-align: center;
+    padding: 30px 15px;
+    box-sizing: border-box;
+}
+
+h1 { color: #ffd1e5; }
+
+.wheel-box {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 45px auto 25px;
+}
+
+.pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 35px;
+}
+
+#wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 7px solid white;
+    box-shadow: 0 0 25px #ffb6d5;
+    background: conic-gradient(
+        #ff4d94 0deg 60deg,
+        #ffd166 60deg 120deg,
+        #9b5de5 120deg 180deg,
+        #00bbf9 180deg 240deg,
+        #f15bb5 240deg 300deg,
+        #80ed99 300deg 360deg
+    );
+    transition: transform 4s cubic-bezier(.15,.7,.15,1);
+}
+
+button {
+    background: #ff3d91;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#result {
+    margin: 25px auto;
+    max-width: 350px;
+    font-size: 22px;
+    color: #ffe0ef;
+    min-height: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎡 Birthday Surprise Wheel 🎡</h1>
+<p>Spin the wheel and discover your surprise! ✨</p>
+
+<div class="wheel-box">
+    <div class="pointer">👇</div>
+    <div id="wheel"></div>
+</div>
+
+<button id="spinBtn" onclick="spinWheel()">SPIN NOW 🎉</button>
+
+<div id="result"></div>
+
+<script>
+const surprises = [
+    "🌸 A Beautiful Memory!",
+    "💖 A Special Wish!",
+    "🎂 Birthday Treat!",
+    "✨ A Sweet Compliment!",
+    "🎁 One More Surprise!",
+    "🥳 A Day Full of Happiness!"
+];
+
+let rotation = 0;
+let spinning = false;
+
+function spinWheel() {
+    if (spinning) return;
+
+    spinning = true;
+    document.getElementById("spinBtn").disabled = true;
+    document.getElementById("result").innerHTML = "Spinning... 🎡";
+
+    let randomIndex = Math.floor(Math.random() * surprises.length);
+    let segmentAngle = 360 / surprises.length;
+
+    // Pointer is at the top. Align selected segment with it.
+    let targetAngle = 360 - (randomIndex * segmentAngle + segmentAngle / 2);
+
+    let currentAngle = rotation % 360;
+    let extra = (targetAngle - currentAngle + 360) % 360;
+
+    rotation += 360 * 5 + extra;
+    document.getElementById("wheel").style.transform =
+        `rotate(${rotation}deg)`;
+
+    setTimeout(function() {
+        document.getElementById("result").innerHTML =
+            "🎉 Your Surprise: <br><br>" + surprises[randomIndex];
+
+        spinning = false;
+        document.getElementById("spinBtn").disabled = false;
+    }, 4100);
+}
+</script>
+
+</body>
+</html>
