@@ -7,6 +7,30 @@
 <title>Birthday Cake 🎂</title>
 
 <style>
+    .gift-box {
+    font-size: 90px;
+    cursor: pointer;
+    margin: 25px auto;
+    animation: giftBounce 1s infinite alternate;
+}
+
+@keyframes giftBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+#giftMessage {
+    display: none;
+    color: #ffe0ef;
+    font-size: 21px;
+    padding: 15px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
 body {
     margin: 0;
     min-height: 100vh;
@@ -130,6 +154,16 @@ button {
 </div>
 
 <div class="message">🎂 Make a Wish! 🌹</div>
+    <h2>One Special Gift For You 🎁</h2>
+
+<div class="gift-box" onclick="openGift()">
+    🎁
+</div>
+
+<div id="giftMessage">
+    🎉 Surprise! ❤️
+    <p>May your life always be filled with happiness, love and beautiful memories! 🌹</p>
+</div>
 <p>May your day be full of happiness! 💖</p>
 
 <button onclick="blowCandles()">Blow the Candles 🕯️</button>
@@ -144,6 +178,9 @@ function blowCandles() {
 
     document.getElementById("wish").innerHTML =
         "🎉 Your wish is on its way! Happy Birthday! ❤️";
+}function openGift() {
+    document.getElementById("giftMessage").style.display = "block";
+    document.querySelector(".gift-box").innerHTML = "🎉";
 }
 </script>
 
