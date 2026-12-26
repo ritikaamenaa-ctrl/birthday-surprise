@@ -146,38 +146,46 @@ balloons span {
 
 .roses {
     position: fixed;
-    bottom: -100px;
-    left: 0;
+    inset: 0;
     width: 100%;
-    display: flex;
-    justify-content: space-around;
+    height: 100%;
     pointer-events: none;
     z-index: 11;
 }
 
 .roses span {
-    display: block;
+    position: absolute;
+    bottom: -60px;
     font-size: 30px;
     animation: roseFly 8s linear infinite;
 }
 
+.roses span:nth-child(1) {
+    left: 5%;
+}
+
 .roses span:nth-child(2) {
+    left: 22%;
     animation-delay: 1s;
 }
 
 .roses span:nth-child(3) {
+    left: 40%;
     animation-delay: 2s;
 }
 
 .roses span:nth-child(4) {
+    left: 58%;
     animation-delay: 3s;
 }
 
 .roses span:nth-child(5) {
+    left: 76%;
     animation-delay: 4s;
 }
 
 .roses span:nth-child(6) {
+    left: 92%;
     animation-delay: 5s;
 }
 
@@ -186,13 +194,12 @@ balloons span {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
-
     20% {
         opacity: 1;
     }
-
     100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
+
