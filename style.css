@@ -236,3 +236,47 @@ body::after {
     }
 }
 
+/* Photo Gallery Design */
+
+.gallery-section {
+    text-align: center;
+    padding: 30px 15px;
+    margin: 20px auto;
+}
+
+.gallery-section h2 {
+    color: #ffb6d5;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.gallery-section p {
+    color: white;
+    font-size: 16px;
+}
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.photo-card {
+    width: 130px;
+    height: 160px;
+    padding: 6px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #ff69b4;
+    overflow: hidden;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
